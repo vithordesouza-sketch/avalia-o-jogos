@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Avaliação de Jogos</title>
+</head>
+
+<body>
+
+<h1>Lista de Jogos</h1>
+
+<ul id="lista"></ul>
+
+<script>
+
+fetch("http://localhost:8080/?jogos")
+.then(response => response.json())
+.then(data => {
+
+    let lista = document.getElementById("lista");
+
+    data.forEach(jogo => {
+
+        let item = document.createElement("li");
+
+        item.innerText =
+            jogo.nome + " - " + jogo.genero;
+
+        lista.appendChild(item);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
